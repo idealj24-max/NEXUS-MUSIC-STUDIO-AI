@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="NEXUS MUSIC STUDIO AI - Professional online music studio">
+  <title>NEXUS MUSIC STUDIO AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">N</span>
+    <div>
+      <strong>NEXUS MUSIC</strong>
+      <small>STUDIO AI</small>
+    </div>
+  </div>
+  <span class="version">WEB STUDIO 1.0</span>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <div>
+      <span class="eyebrow">YOUR PERSONAL AUDIO WORKSTATION</span>
+      <h1>Create. Mix. Remix.</h1>
+      <p>Transform your music with your own creative studio.</p>
+    </div>
+    <div class="status"><span></span> AUDIO ENGINE READY</div>
+  </section>
+
+  <section class="panel import-panel">
+    <div class="section-heading">
+      <div>
+        <span class="number">01</span>
+        <h2>Import your music</h2>
+      </div>
+      <span class="muted">MP3 / WAV / OGG</span>
+    </div>
+
+    <label class="upload-area" for="audioFile">
+      <span class="upload-icon">＋</span>
+      <strong>Import an audio file</strong>
+      <span>Tap here to select music from your device</span>
+    </label>
+    <input type="file" id="audioFile" accept="audio/*">
+
+    <div id="fileInfo" class="file-info hidden">
+      <span>♫</span>
+      <div>
+        <strong id="fileName">No file</strong>
+        <small id="fileDuration">00:00</small>
+      </div>
+      <button id="removeAudio" class="icon-button" aria-label="Remove audio">✕</button>
+    </div>
+  </section>
+
+  <section class="panel editor-panel">
+    <div class="section-heading">
+      <div>
+        <span class="number">02</span>
+        <h2>Audio workstation</h2>
+      </div>
+      <span class="live-label">LIVE EDITOR</span>
+    </div>
+
+    <div class="wave-container">
+      <canvas id="waveform"></canvas>
+      <div class="wave-empty" id="waveEmpty">
+        Your audio waveform will appear here
+      </div>
+    </div>
+
+    <div class="time-display">
+      <span id="currentTime">00:00</span>
+      <span id="totalTime">00:00</span>
+    </div>
+
+    <div class="transport">
+      <button id="backButton" class="transport-button">↶ 5s</button>
+      <button id="playButton" class="play-button" disabled>▶</button>
+      <button id="stopButton" class="transport-button" disabled>■</button>
+      <button id="forwardButton" class="transport-button">5s ↷</button>
+    </div>
+
+    <div class="subheading">TRIM YOUR AUDIO</div>
+    <div class="trim-control">
+      <label for="startTrim">Start: <strong id="startValue">0.0 s</strong></label>
+      <input type="range" id="startTrim" min="0" max="100" value="0" step="0.1" disabled>
+      <label for="endTrim">End: <strong id="endValue">0.0 s</strong></label>
+      <input type="range" id="endTrim" min="0" max="100" value="100" step="0.1" disabled>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <span class="number">03</span>
+        <h2>Sound laboratory</h2>
+      </div>
+      <span class="muted">AUDIO EFFECTS</span>
+    </div>
+
+    <div class="effect-grid">
+      <div class="effect">
+        <label for="volume">Master volume</label>
+        <strong id="volumeValue">100%</strong>
+        <input id="volume" type="range" min="0" max="150" value="100">
+      </div>
+      <div class="effect">
+        <label for="bass">Bass boost</label>
+        <strong id="bassValue">0 dB</strong>
+        <input id="bass" type="range" min="-12" max="12" value="0">
+      </div>
+      <div class="effect">
+        <label for="treble">Treble</label>
+        <strong id="trebleValue">0 dB</strong>
+        <input id="treble" type="range" min="-12" max="12" value="0">
+      </div>
+      <div class="effect">
+        <label for="speed">Playback speed</label>
+        <strong id="speedValue">1.0x</strong>
+        <input id="speed" type="range" min="0.5" max="2" value="1" step="0.1">
+      </div>
+    </div>
+
+    <div class="effect-buttons">
+      <button id="resetEffects" class="secondary-button">Reset effects</button>
+      <button id="analyzeButton" class="secondary-button">✦ Analyze audio</button>
+    </div>
+    <div id="analysisResult" class="analysis-result hidden"></div>
+  </section>
+
+  <section class="panel recorder-panel">
+    <div class="section-heading">
+      <div>
+        <span class="number">04</span>
+        <h2>Voice recording</h2>
+      </div>
+      <span class="muted">MICROPHONE</span>
+    </div>
+    <p class="muted">Record your voice and create a new audio recording.</p>
+    <div class="record-controls">
+      <button id="recordButton" class="record-button">● Start recording</button>
+      <span id="recordStatus">Ready to record</span>
+    </div>
+    <audio id="recordedAudio" controls class="hidden"></audio>
+    <a id="downloadRecording" class="download-link hidden" download="nexus-recording.webm">Download recording</a>
+  </section>
+
+  <section class="panel export-panel">
+    <div class="section-heading">
+      <div>
+        <span class="number">05</span>
+        <h2>Export your creation</h2>
+      </div>
+    </div>
+    <p class="muted">Export the edited audio with your selected effects.</p>
+    <button id="exportButton" class="export-button" disabled>
+      ↓ EXPORT AUDIO AS WAV
+    </button>
+    <p id="exportStatus" class="export-status">Import a song to begin.</p>
+  </section>
+
+</main>
+
+<footer>
+  <strong>NEXUS MUSIC STUDIO AI</strong>
+  <p>Designed for creators. Powered by audio technology.</p>
+  <small>© 2026 NEXUS MUSIC STUDIO AI</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
