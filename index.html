@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090b14">
   <meta name="description" content="NEXUS MUSIC STUDIO AI - Professional online music studio">
-  <title>NEXUS MUSIC STUDIO AI</title>
+  <title>NEXUS MUSIC STUDIO AI V2</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header class="topbar">
@@ -19,20 +20,24 @@
       <small>STUDIO AI</small>
     </div>
   </div>
-  <span class="version">WEB STUDIO 1.0</span>
+  <span class="version">WEB STUDIO 2.0</span>
 </header>
 
 <main class="container">
 
+  <!-- WELCOME -->
   <section class="welcome">
     <div>
       <span class="eyebrow">YOUR PERSONAL AUDIO WORKSTATION</span>
       <h1>Create. Mix. Remix.</h1>
       <p>Transform your music with your own creative studio.</p>
     </div>
-    <div class="status"><span></span> AUDIO ENGINE READY</div>
+    <div class="status">
+      <span></span> AUDIO ENGINE READY
+    </div>
   </section>
 
+  <!-- AUDIO IMPORT -->
   <section class="panel import-panel">
     <div class="section-heading">
       <div>
@@ -47,6 +52,7 @@
       <strong>Import an audio file</strong>
       <span>Tap here to select music from your device</span>
     </label>
+
     <input type="file" id="audioFile" accept="audio/*">
 
     <div id="fileInfo" class="file-info hidden">
@@ -59,6 +65,7 @@
     </div>
   </section>
 
+  <!-- AUDIO EDITOR -->
   <section class="panel editor-panel">
     <div class="section-heading">
       <div>
@@ -88,15 +95,169 @@
     </div>
 
     <div class="subheading">TRIM YOUR AUDIO</div>
+
     <div class="trim-control">
-      <label for="startTrim">Start: <strong id="startValue">0.0 s</strong></label>
+      <label for="startTrim">
+        Start: <strong id="startValue">0.0 s</strong>
+      </label>
       <input type="range" id="startTrim" min="0" max="100" value="0" step="0.1" disabled>
-      <label for="endTrim">End: <strong id="endValue">0.0 s</strong></label>
+
+      <label for="endTrim">
+        End: <strong id="endValue">0.0 s</strong>
+      </label>
       <input type="range" id="endTrim" min="0" max="100" value="100" step="0.1" disabled>
     </div>
   </section>
 
+  <!-- DJ DUAL DECK MIXER V2 -->
+  <section class="panel mixer-panel">
+
+    <div class="section-heading">
+      <div>
+        <span class="number">02B</span>
+        <h2>DJ Dual Deck Mixer</h2>
+      </div>
+      <span class="live-label">V2 MIXER</span>
+    </div>
+
+    <p class="muted">
+      Mix two songs independently and create your own DJ transitions.
+    </p>
+
+    <div class="deck-grid">
+
+      <!-- DECK A -->
+      <div class="deck" id="deckA">
+
+        <h3>DECK A</h3>
+
+        <label class="deck-upload" for="deckAFile">
+          ＋ Import track A
+          <input type="file" id="deckAFile" accept="audio/*">
+        </label>
+
+        <div id="deckAName" class="deck-name">
+          No track loaded
+        </div>
+
+        <div id="deckATime" class="deck-time">00:00</div>
+
+        <div class="deck-buttons">
+          <button id="deckAPlay" disabled>▶ Play</button>
+          <button id="deckAStop" disabled>■ Stop</button>
+        </div>
+
+        <div class="deck-controls">
+          <label for="deckAVolume">
+            Volume <strong id="deckAVolumeValue">100%</strong>
+          </label>
+          <input type="range" id="deckAVolume" min="0" max="100" value="100">
+
+          <label for="deckABass">
+            Bass <strong id="deckABassValue">0 dB</strong>
+          </label>
+          <input type="range" id="deckABass" min="-12" max="12" value="0">
+
+          <label for="deckATreble">
+            Treble <strong id="deckATrebleValue">0 dB</strong>
+          </label>
+          <input type="range" id="deckATreble" min="-12" max="12" value="0">
+        </div>
+
+      </div>
+
+      <!-- DECK B -->
+      <div class="deck" id="deckB">
+
+        <h3>DECK B</h3>
+
+        <label class="deck-upload" for="deckBFile">
+          ＋ Import track B
+          <input type="file" id="deckBFile" accept="audio/*">
+        </label>
+
+        <div id="deckBName" class="deck-name">
+          No track loaded
+        </div>
+
+        <div id="deckBTime" class="deck-time">00:00</div>
+
+        <div class="deck-buttons">
+          <button id="deckBPlay" disabled>▶ Play</button>
+          <button id="deckBStop" disabled>■ Stop</button>
+        </div>
+
+        <div class="deck-controls">
+          <label for="deckBVolume">
+            Volume <strong id="deckBVolumeValue">100%</strong>
+          </label>
+          <input type="range" id="deckBVolume" min="0" max="100" value="100">
+
+          <label for="deckBBass">
+            Bass <strong id="deckBBassValue">0 dB</strong>
+          </label>
+          <input type="range" id="deckBBass" min="-12" max="12" value="0">
+
+          <label for="deckBTreble">
+            Treble <strong id="deckBTrebleValue">0 dB</strong>
+          </label>
+          <input type="range" id="deckBTreble" min="-12" max="12" value="0">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CROSSFADER -->
+    <div class="crossfader">
+
+      <h3>MASTER CROSSFADER</h3>
+
+      <div class="cross-labels">
+        <span>DECK A</span>
+        <span>CENTER</span>
+        <span>DECK B</span>
+      </div>
+
+      <input
+        type="range"
+        id="crossfader"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="DJ Crossfader"
+      >
+
+      <p class="muted">
+        Move the control left or right to blend both songs.
+      </p>
+
+    </div>
+
+    <!-- MASTER CONTROLS -->
+    <div class="mixer-master">
+      <button id="mixerPlay" disabled>
+        ▶ PLAY BOTH
+      </button>
+
+      <button id="mixerStop">
+        ■ STOP BOTH
+      </button>
+
+      <button id="mixerExport" disabled>
+        ↓ EXPORT MIX WAV
+      </button>
+    </div>
+
+    <p id="mixerStatus" class="export-status">
+      Import two songs to start mixing.
+    </p>
+
+  </section>
+
+  <!-- SOUND LABORATORY -->
   <section class="panel">
+
     <div class="section-heading">
       <div>
         <span class="number">03</span>
@@ -106,36 +267,50 @@
     </div>
 
     <div class="effect-grid">
+
       <div class="effect">
         <label for="volume">Master volume</label>
         <strong id="volumeValue">100%</strong>
         <input id="volume" type="range" min="0" max="150" value="100">
       </div>
+
       <div class="effect">
         <label for="bass">Bass boost</label>
         <strong id="bassValue">0 dB</strong>
         <input id="bass" type="range" min="-12" max="12" value="0">
       </div>
+
       <div class="effect">
         <label for="treble">Treble</label>
         <strong id="trebleValue">0 dB</strong>
         <input id="treble" type="range" min="-12" max="12" value="0">
       </div>
+
       <div class="effect">
         <label for="speed">Playback speed</label>
         <strong id="speedValue">1.0x</strong>
         <input id="speed" type="range" min="0.5" max="2" value="1" step="0.1">
       </div>
+
     </div>
 
     <div class="effect-buttons">
-      <button id="resetEffects" class="secondary-button">Reset effects</button>
-      <button id="analyzeButton" class="secondary-button">✦ Analyze audio</button>
+      <button id="resetEffects" class="secondary-button">
+        Reset effects
+      </button>
+
+      <button id="analyzeButton" class="secondary-button">
+        ✦ Analyze audio
+      </button>
     </div>
+
     <div id="analysisResult" class="analysis-result hidden"></div>
+
   </section>
 
+  <!-- VOICE RECORDING -->
   <section class="panel recorder-panel">
+
     <div class="section-heading">
       <div>
         <span class="number">04</span>
@@ -143,37 +318,70 @@
       </div>
       <span class="muted">MICROPHONE</span>
     </div>
-    <p class="muted">Record your voice and create a new audio recording.</p>
+
+    <p class="muted">
+      Record your voice and create a new audio recording.
+    </p>
+
     <div class="record-controls">
-      <button id="recordButton" class="record-button">● Start recording</button>
+      <button id="recordButton" class="record-button">
+        ● Start recording
+      </button>
+
       <span id="recordStatus">Ready to record</span>
     </div>
+
     <audio id="recordedAudio" controls class="hidden"></audio>
-    <a id="downloadRecording" class="download-link hidden" download="nexus-recording.webm">Download recording</a>
+
+    <a
+      id="downloadRecording"
+      class="download-link hidden"
+      download="nexus-recording.webm"
+    >
+      Download recording
+    </a>
+
   </section>
 
+  <!-- EXPORT -->
   <section class="panel export-panel">
+
     <div class="section-heading">
       <div>
         <span class="number">05</span>
         <h2>Export your creation</h2>
       </div>
     </div>
-    <p class="muted">Export the edited audio with your selected effects.</p>
+
+    <p class="muted">
+      Export the edited audio with your selected effects.
+    </p>
+
     <button id="exportButton" class="export-button" disabled>
       ↓ EXPORT AUDIO AS WAV
     </button>
-    <p id="exportStatus" class="export-status">Import a song to begin.</p>
+
+    <p id="exportStatus" class="export-status">
+      Import a song to begin.
+    </p>
+
   </section>
 
 </main>
 
 <footer>
+
   <strong>NEXUS MUSIC STUDIO AI</strong>
-  <p>Designed for creators. Powered by audio technology.</p>
+
+  <p>
+    Designed for creators. Powered by audio technology.
+  </p>
+
   <small>© 2026 NEXUS MUSIC STUDIO AI</small>
+
 </footer>
 
 <script src="app.js"></script>
+
 </body>
 </html>
